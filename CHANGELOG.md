@@ -1,5 +1,14 @@
 # 更新日志
 
+## 2026-12-15 — DSH 插件包
+
+- 新增 DeepSeek Harness 插件清单与入口：`package.json` 声明 `dsh.bundle`，`cordis.patch.yml` 装配一行 `ai-fiction-writer`，`index.js` 在激活时读取 `纯净版skill/novel-*/SKILL.md`，把 10 个 `novel-*` Skill 注册到宿主技能目录，`resourceBase` 指向各自技能目录。
+- 技能正文不改动；仅在技能正文引用 `.novel/scripts/*.py` 时，于加载内容前追加提示，说明插件自带脚本的路径及复制到工作区的方法。
+- 新增中英文插件标题与描述（`locale/en.json`、`locale/zh.json`）和插件图标（`icon.svg`），README 增加 DSH 安装说明。
+- 插件不新增工具、不发起网络请求、无额外配置或权限；两个 Python 脚本随插件包分发，需要时由技能提示复制到工作区 `.novel/scripts/`。
+
+---
+
 ## 2026-10-10 — 新增方法论参考文档
 
 本次更新将近期从 13 部参考小说拆解学习中沉淀的方法论，抽象为通用版本（不含任何具体作品内容），补充进三个 Skill。
