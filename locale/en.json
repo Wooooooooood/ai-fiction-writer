@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "AI fiction writer",
+    "description": "Registers ten novel-writing skills in the session: market analysis, outlining, characters, knowledge base, worldbuilding, logic checks, progress tracking, drafting, de-AI-tone quality checks, and multi-perspective review. The skills work on local Markdown files under `.novel/` in your workspace; the plugin itself adds only skill instructions and two optional Python helper scripts, with no extra tools, network requests, or settings."
+  }
+}

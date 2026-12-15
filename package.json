@@ -1,0 +1,46 @@
+{
+  "name": "ai-fiction-writer",
+  "version": "1.0.0",
+  "description": "DeepSeek Harness plugin that registers ten skills for long-form novel writing: market analysis, outline, characters, knowledge base, worldbuilding, logic checks, progress tracking, drafting, de-AI-tone quality checks, and multi-perspective review.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "纯净版skill",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "icon": "icon.svg",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "novel",
+    "fiction",
+    "writing",
+    "skills"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Wooooooooood/ai-fiction-writer.git"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
