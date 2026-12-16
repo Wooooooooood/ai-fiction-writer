@@ -71,6 +71,8 @@ def initial_files(args) -> dict:
         f"genre: {yaml_string(args.genre)}\n"
         f"platform: {yaml_string(args.platform)}\n"
         f"stage: {yaml_string(args.stage)}\n"
+        "# 角色合演（实验）：仅在插件总开关开启时生效；设为 false 可单独关闭本书\n"
+        "character_ensemble: true\n"
         f"anchor_date: {yaml_string(args.anchor_date)}\n"
         f"target_words: {args.target_words}\n"
         f"chapter_words: {args.chapter_words}\n"

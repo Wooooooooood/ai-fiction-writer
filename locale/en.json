@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "AI fiction writer",
-    "description": "Turn AI novel writing from a one-shot prompt into a reviewable workflow for long-form fiction: ten skills cover market analysis, outline and beat sheets, characters, worldbuilding, period knowledge, logic checks, progress, drafting, de-AI-tone quality review, and multi-perspective revision. Before drafting, the AI presents a scene logic card and beat sheet for your approval; all story data stays in local Markdown under `.novel/` and `chapters/`. An always-on workflow guide routes the right skill, and a bundled init script sets up a new project's workspace."
+    "description": "Turn AI novel writing from a one-shot prompt into a reviewable workflow for long-form fiction: ten skills cover market analysis, outline and beat sheets, characters, worldbuilding, period knowledge, logic checks, progress, drafting, de-AI-tone quality review, and multi-perspective revision. Before drafting, the AI presents a scene logic card and beat sheet for your approval; all story data stays in local Markdown under `.novel/` and `chapters/`. An always-on workflow guide routes the right skill, and a bundled init script sets up a new project's workspace. An optional, off-by-default character-ensemble mode lets key characters act through temporary subagents before the director drafts; enable it from the plugin settings."
   }
 }

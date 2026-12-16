@@ -20,6 +20,8 @@ python3 init_workspace.py ~/novels/我的新书 --title "书名" --genre "都市
 
 参数：`--title`、`--genre`、`--platform`、`--stage`、`--target-words`、`--chapter-words`、`--daily-target`、`--anchor-date`（故事锚点日期）。
 
+配置新增 `character_ensemble: true`（角色合演实验；受插件「角色合演」总开关控制，设为 `false` 可单独关闭本书）。
+
 ---
 
 ## 1. generate_logic_matrix.py

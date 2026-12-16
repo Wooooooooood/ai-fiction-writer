@@ -1,17 +1,19 @@
 {
   "name": "ai-fiction-writer",
-  "version": "1.2.0",
-  "description": "DeepSeek Harness plugin for long-form novel writing: ten skills for market analysis, outline, characters, worldbuilding, period knowledge, logic checks, progress, drafting, de-AI-tone review, and revision, with a reviewable local-Markdown workflow.",
+  "version": "1.3.0",
+  "description": "DeepSeek Harness plugin for long-form novel writing: ten skills for market analysis, outline, characters, worldbuilding, period knowledge, logic checks, progress, drafting, de-AI-tone review, and revision, with a reviewable local-Markdown workflow. Includes an optional, off-by-default character-ensemble mode with a settings switch.",
   "type": "module",
   "main": "index.js",
   "exports": {
     ".": "./index.js",
+    "./client": "./client.js",
     "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg",
     "./package.json": "./package.json"
   },
   "files": [
     "index.js",
+    "client.js",
     "cordis.patch.yml",
     "locale/*.json",
     "icon.svg",
@@ -38,9 +40,19 @@
   "engines": {
     "dsh": "^0.3.0-rc.2"
   },
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": "^3.18.0"
+  },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale"
+      ]
     }
   }
 }

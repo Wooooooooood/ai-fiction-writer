@@ -12,6 +12,7 @@
 - **长篇一致性有文件兜底**：角色卡、关系图谱、世界地图、历法、物价表、知情边界、逻辑矩阵、进度与钩子都落在 `.novel/`，可以用 Git 追踪、回滚和复用。
 - **人机分工明确**：AI 负责整理素材、执行规范、检查质量与提出建议；作者保留创意和最终决定权，小改动走轻量修改流程。
 - **全链路十个 Skill**：扫榜拆文、卷章大纲、角色、知识库、世界构建、逻辑预防、进度、正文、去 AI 味质检、多视角审稿，按需加载。
+- **可选角色合演（实验）**：写正文前让在场关键角色各自由子智能体先演一遍，再由导演统稿、逻辑/审稿做裁判；默认关闭，可在插件设置里打开，并按书单独关闭。
 - **在 DSH 里开箱即用**：装好即注册 10 个 Skill；常驻导航替你选技能，`init_workspace.py` 一键建好 `.novel/` 与 `chapters/`；写前用 `build_context.py` 生成上下文包，`novel_status.py` 一行体检。
 
 ## 适合谁
@@ -29,7 +30,7 @@
 - **DSH Desktop**：打开 **插件 → 添加插件**，填 `Wooooooooood/ai-fiction-writer`；也可在插件市场搜索 **AI fiction writer**。
 - **命令行**：`dsh plugin --profile <你的 profile> add github:Wooooooooood/ai-fiction-writer`
 
-插件本身只注册 Skill、提供一段常驻的创作导航提示，并附送一组可选 Python 脚本（`init_workspace.py`、`build_context.py`、`novel_status.py`、`generate_logic_matrix.py`、`generate_map.py`），不新增工具、不发起网络请求、不额外申请权限；创作数据仍全部保存在你工作区的 `.novel/` 目录里。技能正文里用到的 `.novel/scripts/*.py` 若工作区还没有，按技能加载时给出的提示，把插件自带的脚本复制过去即可。
+插件本身注册 Skill、提供一段常驻的创作导航提示和一个「角色合演（实验）」设置卡（默认关闭），并附送一组可选 Python 脚本（`init_workspace.py`、`build_context.py`、`novel_status.py`、`generate_logic_matrix.py`、`generate_map.py`），不新增工具、不发起网络请求、不额外申请权限；创作数据仍全部保存在你工作区的 `.novel/` 目录里。技能正文里用到的 `.novel/scripts/*.py` 若工作区还没有，按技能加载时给出的提示，把插件自带的脚本复制过去即可。
 
 ### 在 DSH 里开始
 
@@ -40,6 +41,13 @@ python3 纯净版skill/scripts/init_workspace.py --title "书名" --genre "都�
 ```
 
 初始化会创建 `.novel/`（配置、大纲、角色、知识库、世界观、逻辑、进度与追踪）和 `chapters/`。之后 AI 会在回复末尾提示「当前阶段 / 下一步」；写前可用 `python3 .novel/scripts/build_context.py` 生成前情上下文包，随时用 `python3 .novel/scripts/novel_status.py` 查看状态与缺失项。写正文前 AI 会先给出场景微逻辑卡和细纲，等你确认后再动笔。
+
+### 角色合演（实验，默认关闭）
+
+1. 打开 **插件 → AI 小说创作助手**，在页面里的「角色合演（实验）」设置卡打开总开关（默认关闭）。
+2. 写正文时，在你确认细纲之后、AI 落笔之前，导演（主对话）会按需让 2–4 个在场关键角色各自以临时子智能体“演”一遍：演员只拿到自己的角色卡、当前状态、已知信息和本场 brief，只输出意图/动作/台词/情绪/越界提醒，不写整章、不改文件、不看后文。
+3. 导演收集后裁决、统一文风并写最终正文；`novel-logic` 与 `novel-humanizer`/`novel-review` 继续做裁判。角色只能提议，不能改大纲、设定或主线；偏离大纲的建议会交你拍板。
+4. 关闭总开关时，不进入角色合演流程，也不会创建角色子智能体；标准写作步骤不变。不需要额外开启 Agent Teams。总开关开启后，每本小说默认使用；在 `.novel/config.yaml` 里设 `character_ensemble: false` 可单独关闭本书。
 
 ---
 
@@ -142,6 +150,7 @@ ai-fiction-writer/
 
 详见 [CHANGELOG.md](CHANGELOG.md)。
 
+- **2026-12-16**：角色合演（实验）——插件新增总开关与设置卡（默认关闭）；`novel-writing` 增加可选的角色合演步骤；每本书可用 `character_ensemble` 单独关闭。
 - **2026-12-16**：流程优化——常驻导航加入开书提问与「阶段 / 下一步」提示；新增 `build_context.py`（写前上下文包）和 `novel_status.py`（进度、字数、伏笔体检）；统一字数同步规则。
 - **2026-12-16**：DSH 体验优化——插件增加常驻创作导航，新增 `init_workspace.py` 一键初始化工作区，修正 `chapters/` 路径与状态命令说明；插件介绍改为以「它能帮你什么 / 适合谁」为主的收益导向写法。
 - **2026-12-15**：发布 DSH 插件包——注册 10 个 Skill，支持在 DSH 插件市场安装；详见 [CHANGELOG.md](CHANGELOG.md)。
