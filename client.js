@@ -26,6 +26,7 @@ window.__ModuleLoader__.load({
         askLabel: '每章开始前先询问',
         askHint: '开启后，每章第一次使用角色合演前先问你一次。',
         maxActorsLabel: '每场最多角色数',
+        maxActorsHint: '可自行填写；每多一个角色就多一个子智能体调用。',
         keyScenesLabel: '只在关键场景使用',
         keyScenesHint: '群像、冲突、对话；关闭后各章场景都可使用。',
         footHint: '在 `.novel/config.yaml` 里设 `character_ensemble: false`，可单独关闭这本书。',
@@ -37,6 +38,7 @@ window.__ModuleLoader__.load({
         readOnly: '当前配置为只读。',
         saved: '已保存',
         saveFailed: '保存失败，请重试',
+        invalidActors: '请输入大于等于 1 的整数',
       },
       en: {
         title: 'Character ensemble (experimental)',
@@ -46,6 +48,7 @@ window.__ModuleLoader__.load({
         askLabel: 'Ask before each chapter',
         askHint: 'When on, ask once before the first ensemble use in a chapter.',
         maxActorsLabel: 'Max character actors per scene',
+        maxActorsHint: 'Fill in any whole number; each character adds one subagent call.',
         keyScenesLabel: 'Only key scenes',
         keyScenesHint: 'Ensemble, conflict, and dialogue scenes; turn off to allow every chapter.',
         footHint: 'Set `character_ensemble: false` in `.novel/config.yaml` to disable it for one book.',
@@ -57,6 +60,7 @@ window.__ModuleLoader__.load({
         readOnly: 'Settings are read-only.',
         saved: 'Saved',
         saveFailed: 'Save failed; please try again',
+        invalidActors: 'Enter a whole number of 1 or more',
       },
     }
 
@@ -77,9 +81,9 @@ window.__ModuleLoader__.load({
 .afw-switch:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}
 .afw-knob{width:14px;height:14px;border-radius:50%;background:var(--dsw-alias-bg-base);display:block;transform:translateX(0);transition:transform .15s ease}
 .afw-switch[data-on="true"] .afw-knob{transform:translateX(14px)}
-.afw-select{font:inherit;font-size:12px;color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-base);border:1px solid var(--dsw-alias-border-l1);border-radius:6px;padding:3px 6px;min-width:58px;cursor:pointer}
-.afw-select:disabled{opacity:.5;cursor:not-allowed}
-.afw-select:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}
+.afw-input{font:inherit;font-size:12px;color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-base);border:1px solid var(--dsw-alias-border-l1);border-radius:6px;padding:3px 6px;width:64px;box-sizing:border-box}
+.afw-input:disabled{opacity:.5;cursor:not-allowed}
+.afw-input:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}
 .afw-notice{font-size:12px;margin:0}
 .afw-notice[data-tone="error"]{color:var(--dsw-alias-state-error-primary)}
 .afw-notice[data-tone="success"]{color:var(--dsw-alias-state-success-primary)}
@@ -126,10 +130,17 @@ window.__ModuleLoader__.load({
         const state = React.useSyncExternalStore(subscribe, readSnapshot, readSnapshot)
         const [busy, setBusy] = React.useState(false)
         const [notice, setNotice] = React.useState(null)
+        const [actorDraft, setActorDraft] = React.useState('')
         const view = props !== undefined && props !== null && props.view === 'summary' ? 'summary' : 'page'
         const ready = state !== undefined && state !== null && state.status === 'ready'
         const value = ready && state.value !== undefined && state.value !== null ? state.value : {}
         const master = value.characterEnsemble === true
+        const rawMaxActors = Number(value.characterEnsembleMaxActors)
+        const maxActors = Number.isFinite(rawMaxActors) && rawMaxActors >= 1 ? Math.round(rawMaxActors) : 4
+
+        React.useEffect(() => {
+          if (ready) setActorDraft(String(maxActors))
+        }, [ready, maxActors])
 
         if (view === 'summary') {
           if (!ready) {
@@ -148,8 +159,6 @@ window.__ModuleLoader__.load({
         }
 
         const writable = state.writable === true
-        const maxActorsRaw = Number(value.characterEnsembleMaxActors)
-        const maxActors = Number.isFinite(maxActorsRaw) ? Math.max(2, Math.min(4, Math.round(maxActorsRaw))) : 4
         const keyScenesOnly = value.characterEnsembleKeyScenesOnly !== false
         const askBeforeUse = value.characterEnsembleAskBeforeUse === true
 
@@ -166,6 +175,18 @@ window.__ModuleLoader__.load({
               setBusy(false)
               setNotice('saveFailed')
             })
+        }
+
+        function commitActors() {
+          const text = String(actorDraft === null || actorDraft === undefined ? '' : actorDraft).trim()
+          if (!/^\d+$/.test(text) || Number(text) < 1) {
+            setActorDraft(String(maxActors))
+            setNotice('invalidActors')
+            return
+          }
+          const next = Number(text)
+          setActorDraft(String(next))
+          if (next !== maxActors) commit('characterEnsembleMaxActors', next)
         }
 
         const advancedDisabled = !master || !writable || busy
@@ -206,18 +227,30 @@ window.__ModuleLoader__.load({
             h('div', { className: 'afw-row' },
               h('div', { className: 'afw-rowText' },
                 h('div', { className: 'afw-label' }, t('maxActorsLabel')),
+                h('p', { className: 'afw-hint' }, t('maxActorsHint')),
               ),
-              h('select', {
-                className: 'afw-select',
+              h('input', {
+                type: 'number',
+                min: 1,
+                step: 1,
+                inputMode: 'numeric',
+                className: 'afw-input',
                 'aria-label': t('maxActorsLabel'),
                 disabled: advancedDisabled,
-                value: String(maxActors),
+                value: actorDraft,
                 'data-afw': 'character-ensemble-max-actors',
                 onChange: (event) => {
-                  const next = Number(event.target.value)
-                  if (Number.isFinite(next)) commit('characterEnsembleMaxActors', next)
+                  setActorDraft(event.target.value)
+                  if (notice === 'invalidActors') setNotice(null)
                 },
-              }, [2, 3, 4].map((count) => h('option', { key: String(count), value: String(count) }, String(count)))),
+                onBlur: commitActors,
+                onKeyDown: (event) => {
+                  if (event.key === 'Enter') {
+                    event.preventDefault()
+                    commitActors()
+                  }
+                },
+              }),
             ),
             h('div', { className: 'afw-row' },
               h('div', { className: 'afw-rowText' },

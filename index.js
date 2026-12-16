@@ -55,7 +55,7 @@ const Schema = loadSchemastery()
 export const Config = Schema.object({
   characterEnsemble: Schema.boolean().default(false).volatile(),
   characterEnsembleAskBeforeUse: Schema.boolean().default(false).volatile(),
-  characterEnsembleMaxActors: Schema.number().min(2).max(4).default(4).volatile(),
+  characterEnsembleMaxActors: Schema.number().min(1).step(1).default(4).volatile(),
   characterEnsembleKeyScenesOnly: Schema.boolean().default(true).volatile(),
 })
 
@@ -84,7 +84,7 @@ function readConfigValue(config, key, fallback) {
  */
 function buildCharacterEnsembleGuidance(config) {
   const rawMaxActors = Number(readConfigValue(config, 'characterEnsembleMaxActors', 4))
-  const maxActors = Number.isFinite(rawMaxActors) ? Math.max(2, Math.min(4, Math.round(rawMaxActors))) : 4
+  const maxActors = Number.isFinite(rawMaxActors) ? Math.max(1, Math.round(rawMaxActors)) : 4
   const keyScenesOnly = readConfigValue(config, 'characterEnsembleKeyScenesOnly', true) !== false
   const askBeforeUse = readConfigValue(config, 'characterEnsembleAskBeforeUse', false) === true
   return [
