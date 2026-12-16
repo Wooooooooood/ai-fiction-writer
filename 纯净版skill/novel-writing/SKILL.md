@@ -24,14 +24,17 @@ description: 小说写作核心skill。整合大纲、角色、知识库、进�
 │   ├── 时间线.md
 │   ├── 角色状态.md
 │   └── 上下文.md
-├── progress/
-│   ├── progress.json      # 进度数据
-│   └── slices/            # 章节切片回顾
-│       ├── ch{NN}_slice.md
-└── chapters/              # 正文目录
-    └── vol{N}-{卷名}/
-        └── ch{NN}-{标题}.md
+└── progress/
+    ├── progress.json      # 进度数据
+    └── slices/            # 章节切片回顾
+        └── ch{NN}_slice.md
+
+chapters/                  # 正文目录（项目根目录下，与 .novel/ 平级）
+└── vol{N}-{卷名}/
+    └── ch{NN}-{标题}.md
 ```
+
+> 正文一律写在项目根目录的 `chapters/`，不要写进 `.novel/chapters/`。
 
 ## 两种工作模式
 

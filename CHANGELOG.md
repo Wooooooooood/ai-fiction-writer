@@ -1,5 +1,15 @@
 # 更新日志
 
+## 2026-12-16 — DSH 使用体验优化
+
+- 插件新增常驻的「小说创作导航」系统提示：小说创作请求先加载对应 `novel-*` 技能；写正文前加载 `novel-writing` 并遵循确认流程，同时加载 `novel-logic`、`novel-progress`，写后按需加载 `novel-humanizer`、`novel-review`。
+- 新增 `纯净版skill/scripts/init_workspace.py`：在当前项目创建 `.novel/` 与 `chapters/` 骨架，生成基础配置/进度/追踪文件并复制辅助脚本；只补缺失文件，不覆盖已有内容。系统提示会给出插件内的实际脚本路径。
+- 修正 `novel-writing/SKILL.md` 的工作区树：`chapters/` 位于项目根目录，与 `.novel/` 平级（原先误写在 `.novel/` 下）。
+- 修正 `novel-progress/SKILL.md`：移除 DSH 中不存在的 `novel: mark-*` 命令，改为说明直接修改 `.novel/progress/progress.json` 的 `status` 字段；并整理工作区树。
+- 中英文插件描述不再写死 Python 脚本数量。
+
+---
+
 ## 2026-12-15 — DSH 插件包
 
 - 新增 DeepSeek Harness 插件清单与入口：`package.json` 声明 `dsh.bundle`，`cordis.patch.yml` 装配一行 `ai-fiction-writer`，`index.js` 在激活时读取 `纯净版skill/novel-*/SKILL.md`，把 10 个 `novel-*` Skill 注册到宿主技能目录，`resourceBase` 指向各自技能目录。

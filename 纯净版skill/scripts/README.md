@@ -4,6 +4,24 @@
 
 ---
 
+## 0. init_workspace.py
+
+**功能**：初始化小说工作区（`.novel/` 与 `chapters/` 骨架），生成基础配置、进度与追踪文件，并把辅助脚本复制到 `.novel/scripts/`。只补缺失文件，不覆盖已有内容。
+
+### 用法
+
+```bash
+# 在当前目录初始化（默认书名「未命名」）
+python3 init_workspace.py
+
+# 指定项目目录、书名、题材与目标字数
+python3 init_workspace.py ~/novels/我的新书 --title "书名" --genre "都市穿越" --target-words 1200000
+```
+
+参数：`--title`、`--genre`、`--target-words`、`--daily-target`、`--anchor-date`（故事锚点日期）。
+
+---
+
 ## 1. generate_logic_matrix.py
 
 **功能**：扫描正文中的 `<!-- LOGIC: ... -->` 注释，自动生成逻辑矩阵。

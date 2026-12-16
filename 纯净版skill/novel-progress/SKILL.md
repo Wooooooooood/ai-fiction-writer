@@ -16,17 +16,18 @@ chapters/
 ├── vol1-{卷名}/
 │   ├── ch01-{标题}.md
 │   └── ch02-{标题}.md
-├── vol2-{卷名}/
-│   └── ...
+└── vol2-{卷名}/
+    └── ...
+
 .novel/
+├── config.yaml             # 全局配置
 ├── progress/
 │   ├── progress.json       # 进度数据
 │   └── calendar.json       # 写作日历
 └── tracking/
-│   ├── hooks.json          # 钩子/伏笔追踪
-│   ├── arcs.json           # 故事弧线追踪
-│   └── 修改记录.md
-└── config.yaml             # 全局配置
+    ├── hooks.json          # 钩子/伏笔追踪
+    ├── arcs.json           # 故事弧线追踪
+    └── 修改记录.md
 ```
 
 ## 文件命名规范
@@ -69,10 +70,10 @@ chapters/
 - `polishing` — 精修（蓝色）
 - `final` — 定稿（绿色）
 
-状态操作命令：
-- `novel: mark-draft <file>` — 标记为草稿
-- `novel: mark-polishing <file>` — 标记为精修
-- `novel: mark-final <file>` — 标记为定稿
+标记状态（DSH 环境没有 `novel:` 命令行，直接编辑 `.novel/progress/progress.json` 中对应章节的 `status` 字段）：
+- 标记为草稿：`status` 改为 `draft`
+- 标记为精修：`status` 改为 `polishing`
+- 标记为定稿：`status` 改为 `final`
 
 **修改后的状态规则**：
 - 章节状态为 `final` 时，修改后原则上自动降级为 `polishing`

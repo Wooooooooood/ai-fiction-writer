@@ -2,9 +2,10 @@
  * ai-fiction-writer — DeepSeek Harness Host plugin.
  *
  * Registers the novel-writing skills shipped under 纯净版skill/ into the host
- * skill catalog. Skill bodies stay in their own SKILL.md files; this plugin
- * reads them at activation and registers each one with the skills service.
- * It adds no tools, network requests, or configuration.
+ * skill catalog and adds a short always-on workflow guide. Skill bodies stay
+ * in their own SKILL.md files; this plugin reads them at activation and
+ * registers each one with the skills service. It adds no tools, network
+ * requests, or configuration.
  */
 
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
@@ -14,9 +15,44 @@ import { fileURLToPath } from 'node:url'
 const ROOT = dirname(fileURLToPath(import.meta.url))
 const SKILLS_DIR = join(ROOT, '纯净版skill')
 const SCRIPTS_DIR = join(SKILLS_DIR, 'scripts')
+const INIT_SCRIPT = join(SCRIPTS_DIR, 'init_workspace.py')
 const SKILL_NAME = /^[a-z0-9][a-z0-9-]*$/
 
 export const inject = ['skills']
+
+const WORKFLOW_GUIDANCE = [
+  'AI 小说创作助手（ai-fiction-writer）已启用 10 个 novel-* 技能。用户提出小说创作、续写、大纲、角色、世界观、去 AI 味质检或审稿等请求时，先用 skill 工具加载对应技能再动手，不要凭记忆直接写。',
+  '写正文或续写前必须加载 novel-writing，并遵循其确认流程（读上下文 → 场景微逻辑卡 → 细纲，等作者确认后再写正文）；同时加载 novel-logic 与 novel-progress，写完后按需加载 novel-humanizer 和 novel-review。大纲用 novel-outline，角色用 novel-character，知识库用 novel-knowledge，世界观用 novel-worldbuilding，进度用 novel-progress，扫榜拆文用 novel-analyze。',
+  '工作区约定：正文在项目根目录 chapters/vol{N}-{卷名}/ch{NN}-{标题}.md（与 .novel/ 平级）；设定与追踪数据在 .novel/。',
+  `如果当前工作区还没有 .novel/，先用 shell 运行 python3 "${INIT_SCRIPT}" 在当前目录创建骨架（只补缺失文件，不会覆盖已有内容）。DSH 没有 novel: 命令；技能中提到的状态变更直接修改对应 Markdown / JSON 文件。`,
+].join('\n')
+
+/** Run `use(service)` once the named optional service becomes available. */
+function optionalService(ctx, name, use) {
+  if (ctx === undefined || ctx === null || typeof ctx.inject !== 'function') return
+  const warn = (error) => {
+    if (typeof ctx.logger?.warn !== 'function') return
+    ctx.logger.warn('[ai-fiction-writer] ' + name + ' wiring skipped: ' + String((error && error.message) || error))
+  }
+  try {
+    ctx.inject([name], function (injected) {
+      try {
+        let service
+        try {
+          service = injected[name]
+        } catch {}
+        if (service === undefined && typeof injected.get === 'function') {
+          service = injected.get(name)
+        }
+        if (service !== undefined) use(service)
+      } catch (error) {
+        warn(error)
+      }
+    })
+  } catch (error) {
+    warn(error)
+  }
+}
 
 function stripQuotes(value) {
   const text = value.trim()
@@ -136,4 +172,15 @@ export function apply(ctx) {
       'ai-fiction-writer: skill ' + entry.name,
     )
   }
+
+  optionalService(ctx, 'systemPrompt', function (systemPrompt) {
+    if (typeof systemPrompt.section !== 'function') return
+    ctx.effect(function () {
+      return systemPrompt.section({
+        name: 'ai-fiction-writer:workflow',
+        order: 156,
+        text: WORKFLOW_GUIDANCE,
+      })
+    }, 'ai-fiction-writer: workflow guidance')
+  })
 }

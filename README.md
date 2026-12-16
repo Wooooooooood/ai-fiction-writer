@@ -22,7 +22,17 @@
 - **DSH Desktop**：打开 **插件 → 添加插件**，填 `Wooooooooood/ai-fiction-writer`；上架后也可在插件市场搜索 **AI fiction writer**。
 - **命令行**：`dsh plugin --profile <你的 profile> add github:Wooooooooood/ai-fiction-writer`
 
-插件本身只注册 Skill 并附送两个可选 Python 脚本（`generate_logic_matrix.py`、`generate_map.py`），不新增工具、不发起网络请求、不额外申请权限；创作数据仍全部保存在你工作区的 `.novel/` 目录里。技能正文里用到的 `.novel/scripts/*.py` 若工作区还没有，按技能加载时给出的提示，把插件自带的脚本复制过去即可。
+插件本身只注册 Skill、提供一段常驻的创作导航提示，并附送三个可选 Python 脚本（`init_workspace.py`、`generate_logic_matrix.py`、`generate_map.py`），不新增工具、不发起网络请求、不额外申请权限；创作数据仍全部保存在你工作区的 `.novel/` 目录里。技能正文里用到的 `.novel/scripts/*.py` 若工作区还没有，按技能加载时给出的提示，把插件自带的脚本复制过去即可。
+
+### 在 DSH 里开始
+
+在一个项目目录里开个会话，直接说「帮我开一本新书」即可：AI 会加载 `novel-writing`，并在工作区没有 `.novel/` 时运行初始化脚本（只补缺失文件，不会覆盖已有内容）。也可以手动初始化：
+
+```bash
+python3 纯净版skill/scripts/init_workspace.py --title "书名" --genre "都市穿越"
+```
+
+初始化会创建 `.novel/`（配置、大纲、角色、知识库、世界观、逻辑、进度与追踪）和 `chapters/`。写正文前 AI 会先给出场景微逻辑卡和细纲，等你确认后再动笔。
 
 ---
 
@@ -111,6 +121,7 @@ ai-fiction-writer/
     ├── novel-humanizer/
     ├── novel-review/
     └── scripts/                  # 辅助脚本
+        ├── init_workspace.py
         ├── generate_logic_matrix.py
         ├── generate_map.py
         └── test_data/
@@ -122,6 +133,7 @@ ai-fiction-writer/
 
 详见 [CHANGELOG.md](CHANGELOG.md)。
 
+- **2026-12-16**：DSH 体验优化——插件增加常驻创作导航，新增 `init_workspace.py` 一键初始化工作区，修正 `chapters/` 路径与状态命令说明。
 - **2026-12-15**：发布 DSH 插件包——注册 10 个 Skill，支持在 DSH 插件市场安装；详见 [CHANGELOG.md](CHANGELOG.md)。
 - **2026-10-10**：新增方法论参考文档——`novel-analyze` 补充拆文方法论与文风学习指南，`novel-character` 补充人物设计方法论，`novel-worldbuilding` 补充世界地图构建方法。全部为从参考小说拆解学习中沉淀的通用方法论（不含具体作品内容），既有 Skill 正文未改动。
 - **2026-06-28**：首次发布，十大 Skill 体系 + PRD + 写作工作流 + 辅助脚本。

@@ -1,6 +1,6 @@
 {
   "name": "ai-fiction-writer",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "DeepSeek Harness plugin that registers ten skills for long-form novel writing: market analysis, outline, characters, knowledge base, worldbuilding, logic checks, progress tracking, drafting, de-AI-tone quality checks, and multi-perspective review.",
   "type": "module",
   "main": "index.js",
