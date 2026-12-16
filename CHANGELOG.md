@@ -1,5 +1,15 @@
 # 更新日志
 
+## 2026-12-16 — 流程优化：阶段导航、上下文包与状态体检
+
+- 常驻创作导航：新书初始化前先确认书名、题材/平台与目标字数；项目阶段记录在 `.novel/config.yaml` 的 `stage`（选题/大纲/设定/开写/精修），每完成一个阶段或一章更新，并在回复末尾提示「当前阶段 / 下一步」。
+- 新增 `纯净版skill/scripts/build_context.py`：把当前章细纲、最近章节切片、追踪文件、活跃伏笔与逻辑状态汇总成 `.novel/progress/context/chNN-context.md`；`novel-writing` 第一步优先读上下文包，缺失或存疑再回原始文件。
+- 新增 `纯净版skill/scripts/novel_status.py`：只读扫描章节、汉字数、progress.json、钩子、切片与细纲，报告差异与下一步建议；`novel-progress` 先跑它再同步状态。
+- 统一字数同步规则：>500 字必须、10–500 字建议、<10 字忽略；<500 字且未涉及关键设定可跳过元数据同步但需记录修改记录（`novel-progress` 的旧阈值已与 `novel-writing` 对齐）。
+- `init_workspace.py` 新增 `--platform`、`--chapter-words`、`--stage`，配置写入 `platform`/`stage`/`chapter_words`，并复制 `build_context.py`、`novel_status.py`；版本 1.2.0。
+
+---
+
 ## 2026-12-16 — 插件介绍优化
 
 - 重写中英文插件简介与 README 开头，改为以「它能帮你什么 / 适合谁」为主的收益导向介绍，突出写前确认、一致性兜底、本地 Markdown 与 DSH 开箱即用。

@@ -21,10 +21,11 @@ const SKILL_NAME = /^[a-z0-9][a-z0-9-]*$/
 export const inject = ['skills']
 
 const WORKFLOW_GUIDANCE = [
-  'AI 小说创作助手（ai-fiction-writer）已启用 10 个 novel-* 技能。用户提出小说创作、续写、大纲、角色、世界观、去 AI 味质检或审稿等请求时，先用 skill 工具加载对应技能再动手，不要凭记忆直接写。',
-  '写正文或续写前必须加载 novel-writing，并遵循其确认流程（读上下文 → 场景微逻辑卡 → 细纲，等作者确认后再写正文）；同时加载 novel-logic 与 novel-progress，写完后按需加载 novel-humanizer 和 novel-review。大纲用 novel-outline，角色用 novel-character，知识库用 novel-knowledge，世界观用 novel-worldbuilding，进度用 novel-progress，扫榜拆文用 novel-analyze。',
-  '工作区约定：正文在项目根目录 chapters/vol{N}-{卷名}/ch{NN}-{标题}.md（与 .novel/ 平级）；设定与追踪数据在 .novel/。',
-  `如果当前工作区还没有 .novel/，先用 shell 运行 python3 "${INIT_SCRIPT}" 在当前目录创建骨架（只补缺失文件，不会覆盖已有内容）。DSH 没有 novel: 命令；技能中提到的状态变更直接修改对应 Markdown / JSON 文件。`,
+  'AI 小说创作助手（ai-fiction-writer）已启用 10 个 novel-* 技能。遇到小说创作请求先用 skill 工具加载对应技能：大纲 novel-outline、角色 novel-character、知识库 novel-knowledge、世界观 novel-worldbuilding、正文 novel-writing、逻辑 novel-logic、进度 novel-progress、去 AI 味 novel-humanizer、审稿 novel-review、扫榜拆文 novel-analyze。',
+  '写正文或续写前必须加载 novel-writing，并遵循其确认流程（读上下文 → 场景微逻辑卡 → 细纲，等作者确认后再写正文）；同时加载 novel-logic 与 novel-progress，写完后按需加载 novel-humanizer 和 novel-review。',
+  '工作区约定：正文在项目根目录 chapters/vol{N}-{卷名}/ch{NN}-{标题}.md；设定与追踪数据在 .novel/。项目阶段记录在 .novel/config.yaml 的 stage（选题/大纲/设定/开写/精修）；每完成一个阶段或一章，更新 stage，并在回复末尾给出一行「当前阶段：… ｜ 下一步：…」。',
+  `如果当前工作区还没有 .novel/，先问作者 3–4 个简短问题（书名、题材/平台、总字数与单章目标字数；作者说直接开始就用默认值），然后用 shell 运行 python3 "${INIT_SCRIPT}" 创建骨架（只补缺失文件，不会覆盖已有内容），并把答案写进 .novel/config.yaml。`,
+  '写前上下文优先运行 python3 .novel/scripts/build_context.py --chapter {N}，读生成的 .novel/progress/context/ch{NN}-context.md；进度/字数/伏笔体检用 python3 .novel/scripts/novel_status.py；脚本不在工作区时按技能加载提示从插件复制。DSH 没有 novel: 命令；状态变更直接修改对应 Markdown / JSON 文件。',
 ].join('\n')
 
 /** Run `use(service)` once the named optional service becomes available. */

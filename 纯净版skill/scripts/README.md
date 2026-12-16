@@ -18,7 +18,7 @@ python3 init_workspace.py
 python3 init_workspace.py ~/novels/我的新书 --title "书名" --genre "都市穿越" --target-words 1200000
 ```
 
-参数：`--title`、`--genre`、`--target-words`、`--daily-target`、`--anchor-date`（故事锚点日期）。
+参数：`--title`、`--genre`、`--platform`、`--stage`、`--target-words`、`--chapter-words`、`--daily-target`、`--anchor-date`（故事锚点日期）。
 
 ---
 
@@ -107,9 +107,40 @@ python generate_map.py .novel/worldbuilding/map/world-map.json -o .novel/worldbu
 
 ---
 
+## 3. build_context.py
+
+**功能**：为某一章生成写前上下文包（`.novel/progress/context/ch{NN}-context.md`），汇总基本配置、本章细纲、最近切片、追踪文件、活跃伏笔、冻结逻辑状态与按需查阅的文件索引。缺失内容会写进包里，不会报错中断。
+
+### 用法
+
+```bash
+# 默认按进度/已写章节推算下一章
+python3 .novel/scripts/build_context.py
+
+# 指定章节与带入的切片数量
+python3 .novel/scripts/build_context.py --chapter 12 --slices 10
+```
+
+建议每章开写前运行；读它作为上下文入口，缺失或存疑处再回原始文件核对。
+
+---
+
+## 4. novel_status.py
+
+**功能**：只读查看项目状态与一致性问题：统计章节/汉字数、对比 progress.json、列出到点或逾期伏笔、缺失切片与细纲，并给出下一步建议。
+
+### 用法
+
+```bash
+python3 .novel/scripts/novel_status.py
+python3 .novel/scripts/novel_status.py --json
+```
+
+---
+
 ## 依赖
 
-两个脚本均只依赖 Python 标准库，无需安装第三方包。
+所有脚本均只依赖 Python 标准库，无需安装第三方包。
 
 ---
 
@@ -117,6 +148,7 @@ python generate_map.py .novel/worldbuilding/map/world-map.json -o .novel/worldbu
 
 ### novel-writing 流程
 
+0. **开写前**：运行 `build_context.py` 生成当前章节上下文包；写完后/修改后用 `novel_status.py` 检查进度、字数与伏笔差异
 1. **写作模式 - 每章写完后**：调用 `generate_logic_matrix.py` 生成本章逻辑矩阵
 2. **修改模式 - 涉及时间/地点/人物/信息变化后**：调用 `generate_logic_matrix.py` 更新逻辑矩阵
 3. **定稿前**：确认 HTML 注释已清理，避免注释进入最终正文
@@ -136,7 +168,7 @@ python generate_map.py .novel/worldbuilding/map/world-map.json -o .novel/worldbu
 ### 修改模式注意事项
 
 - 用户说"改"时，**只执行最小化修改**，不重新跑完整写作流程
-- 修改涉及字数变化 > 10 字时，同步 `word_count` / `progress.json`
+- 修改涉及字数变化 > 500 字时，同步 `word_count` / `progress.json`；10–500 字建议同步
 - 修改涉及逻辑信息变化时，调用 `generate_logic_matrix.py`
 - 小改动（<500字）且未涉及关键设定时，可跳过脚本调用
 - 修改后状态从 `final` 自动降为 `polishing`，不自动触发完整质检

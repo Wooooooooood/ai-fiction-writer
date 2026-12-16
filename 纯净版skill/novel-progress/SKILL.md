@@ -38,6 +38,8 @@ chapters/
 
 ## 核心操作
 
+> **状态体检**：需要快速了解当前进度、字数差异、到点伏笔或缺失文件时，先运行 `python3 .novel/scripts/novel_status.py`（只读，不会改文件）；以脚本扫描结果为准，再按差异同步 `.novel/progress/progress.json`。
+
 ### 1. 扫描章节树
 
 扫描 `chapters/` 目录，构建卷→章的树形结构：
@@ -52,15 +54,15 @@ chapters/
 - **卷字数**：单卷内所有章节累加
 - **今日字数**：对比 `progress.json` 中上次记录的字数差
 
-**字数同步规则**：
-1. 每次修改正文后，若字数变化超过 10 字，必须同步更新：
-   - 章节文件 front matter 中的 `word_count`
-   - `.novel/progress/progress.json` 中对应章节的 `word_count`
-   - `.novel/progress/progress.json` 中的 `total_words`
-   - `last_modified` 时间戳
+**字数同步规则**（与 novel-writing 保持一致）：
+1. 每次修改正文后同步：
+   - 字数变化 > 500 字：必须同步章节文件 front matter 中的 `word_count`、`.novel/progress/progress.json` 中对应章节的 `word_count` 与 `total_words`、`last_modified` 时间戳
+   - 字数变化 10–500 字：建议同步
+   - 字数变化 < 10 字：可忽略
+   - 涉及关键设定、人物关系转折、时间线或专业细节的修改：无论字数多少都必须同步
 2. humanizer/review 报告中的字数也必须同步更新
 3. 禁止 front matter、progress.json、报告三者字数不一致
-4. **例外**：单次修改字数变化低于 500 字的小改动，可跳过字数元数据同步，也不重新生成质检报告；但涉及关键设定、人物关系转折、时间线或专业细节的改动除外
+4. **小改动例外**：单次修改低于 500 字且未涉及关键设定时，可跳过字数元数据同步，也不重新生成质检报告，但必须在 `.novel/tracking/修改记录.md` 记录
 
 ### 3. 章节状态流转
 
@@ -178,8 +180,8 @@ chapters/
 ### 6. 修改模式与字数同步
 
 **修改模式下**：
-- 字数变化 > 10 字：同步 `word_count` 和 `progress.json`（建议执行）
-- 字数变化 < 500 字且未涉及关键设定：可跳过字数元数据同步
+- 字数变化 > 500 字：必须同步 `word_count` 和 `progress.json`
+- 字数变化 10–500 字：建议同步；<500 字且未涉及关键设定时可跳过字数元数据同步
 - 涉及关键设定、人物关系转折、时间线、专业细节的修改：无论字数多少都要完整同步
 
 **修改记录**：

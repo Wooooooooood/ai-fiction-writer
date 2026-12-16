@@ -38,6 +38,7 @@ DIRECTORIES = [
     ".novel/logic/reports",
     ".novel/tracking/review-reports",
     ".novel/progress/slices",
+    ".novel/progress/context",
     ".novel/humanizer/reports",
     ".novel/references",
     ".novel/benchmarks",
@@ -47,6 +48,8 @@ DIRECTORIES = [
 ]
 
 HELPER_FILES = [
+    "build_context.py",
+    "novel_status.py",
     "generate_logic_matrix.py",
     "generate_map.py",
     "README.md",
@@ -66,8 +69,11 @@ def initial_files(args) -> dict:
         "# ai-fiction-writer 项目配置\n"
         f"title: {yaml_string(args.title)}\n"
         f"genre: {yaml_string(args.genre)}\n"
+        f"platform: {yaml_string(args.platform)}\n"
+        f"stage: {yaml_string(args.stage)}\n"
         f"anchor_date: {yaml_string(args.anchor_date)}\n"
         f"target_words: {args.target_words}\n"
+        f"chapter_words: {args.chapter_words}\n"
         f"daily_target: {args.daily_target}\n"
     )
     outline = (
@@ -132,7 +138,10 @@ def main() -> int:
     parser.add_argument("project", nargs="?", default=".", help="项目目录，默认当前目录")
     parser.add_argument("--title", default="未命名", help="书名")
     parser.add_argument("--genre", default="", help="题材，例如 都市穿越 / 玄幻")
+    parser.add_argument("--platform", default="", help="目标平台，例如 起点 / 番茄 / 知乎")
+    parser.add_argument("--stage", default="选题", help="项目阶段：选题 / 大纲 / 设定 / 开写 / 精修")
     parser.add_argument("--target-words", type=int, default=1_000_000, help="全书目标字数")
+    parser.add_argument("--chapter-words", type=int, default=3000, help="单章目标字数")
     parser.add_argument("--daily-target", type=int, default=3000, help="日更目标字数")
     parser.add_argument("--anchor-date", default="", help="故事锚点日期，例如 1998-03-15")
     args = parser.parse_args()
@@ -173,7 +182,7 @@ def main() -> int:
         print("已存在的文件未被覆盖，例如：")
         for rel in skipped[:8]:
             print(f"  = {rel}")
-    print("下一步：加载 novel-writing 技能，按大纲 → 细纲 → 正文的流程开始创作。")
+    print("下一步：可运行 .novel/scripts/novel_status.py 查看阶段与待补项；写正文前运行 .novel/scripts/build_context.py 生成上下文包。")
     return 0
 
 
