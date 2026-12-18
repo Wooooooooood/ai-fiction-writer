@@ -30,7 +30,12 @@
     "novel",
     "fiction",
     "writing",
-    "skills"
+    "skills",
+    "ai-novel",
+    "novel-writing",
+    "chinese",
+    "long-form",
+    "character-agent"
   ],
   "license": "MIT",
   "repository": {
