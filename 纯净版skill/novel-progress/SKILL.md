@@ -177,6 +177,67 @@ chapters/
 - 超过20章未回收的钩子标记为`overdue`，触发预警
 - 回收时必须达到读者预期，不能烂尾
 
+#### 伏笔状态机（planned → planted → progressing → resolved / abandoned）
+
+钩子只是「章尾牵引」，伏笔才是「跨章承诺」。伏笔比钩子管得更细，单独走状态机：
+
+| 状态 | 含义 | 进入条件 |
+|------|------|---------|
+| `planned` | 计划中 | 大纲里写了、还没在正文出现 |
+| `planted` | 已埋设 | 正文里出现，登记 `chapter_set` |
+| `progressing` | 推进中 | 正文再次提及/加码，登记推进章节 |
+| `resolved` | 已回收 | 正文兑现，登记 `chapter_payoff` |
+| `abandoned` | 已弃用 | 作者决定不收，需写明原因 |
+
+`.novel/tracking/hooks.json` 中每条伏笔除原有字段外，增加：
+
+```json
+{
+  "id": "hook-003",
+  "type": "伏笔钩子",
+  "description": "{伏笔描述}",
+  "status": "planted",
+  "chapter_set": 3,
+  "chapter_payoff": null,
+  "expected_payoff_chapter": 12,
+  "progress_chapters": [7, 9],
+  "priority": "high",
+  "abandon_reason": null
+}
+```
+
+**排期与预警**：
+- 埋设时就必须填 `expected_payoff_chapter`（预期回收章），不允许填 null 就埋设
+- `expected_payoff_chapter` 到了还没 `resolved`：标记 `overdue`，在写作报告里单独列出
+- 活跃伏笔（planted + progressing）超过 15 条：主动提醒作者清理，要么排期、要么弃用
+- 每次写新章前，先读活跃伏笔列表，把「本章该推进/该回收的伏笔」列进写作对照表
+
+#### 读者欠账台账（追读力）
+
+网文留人的关键不是「埋了多少钩子」，而是「欠读者的账还了没有」。在 `.novel/tracking/hooks.json` 里增加一个 `debts` 数组，按章记账：
+
+```json
+{
+  "debts": [
+    {
+      "chapter": 5,
+      "promise": "{本章向读者许下的承诺，如‘下章揭示玉佩来历’}",
+      "type": "钩子 | 爽点 | 情绪 | 信息",
+      "status": "owed | paid",
+      "paid_in_chapter": null
+    }
+  ]
+}
+```
+
+**欠账铁律**：
+- 每章结尾向读者许下的承诺（钩子、期待、情绪），必须登记为 `owed`
+- **上一章还有 `owed` 的账，不许开新的钩子**——先把旧账还了，再埋新的
+- 还账时把对应条目改为 `paid` 并填 `paid_in_chapter`，必须让读者感受到兑现，不能悄悄略过
+- 每章动笔前的对照表里，必须列出「上章欠账」清单，未还清的不许进入下一章
+
+> 这条规则与 novel-logic 的「场景进入状态」配合：进入状态写「读者此刻在等什么」，退出状态写「本章还了什么账、新欠了什么账」。
+
 ### 6. 修改模式与字数同步
 
 **修改模式下**：

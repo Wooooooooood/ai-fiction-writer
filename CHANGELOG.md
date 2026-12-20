@@ -1,5 +1,17 @@
 # 更新日志
 
+## 2026-12-20 — 网文实战方法论（P0，纯文档）
+
+参考市场上多款小说写作插件的做法，把「网文实战打法」补进 Skill（不改代码、不动数据格式）：
+
+- `novel-progress`：新增伏笔状态机（planned → planted → progressing → resolved / abandoned）、预期回收章排期与超期预警、活跃伏笔超 15 条清理提醒；新增读者欠账台账（debts），立下「上章欠账未还，不许开新钩子」的铁律。
+- `novel-writing` + `novel-logic`：场景微逻辑卡新增「本章写作约束」（目标 / 阻力 / 禁区 / 读者此刻在等什么）与「收在哪里」，退出状态新增「还了什么账 / 新欠什么账」；微逻辑卡必须回答项同步增加禁区、收尾、欠账三条。
+- `novel-writing`：新增第三种工作模式 **作者亲笔模式**（`.novel/config.yaml` 设 `writing_mode: author-draft`），AI 只备料、审稿、记账，正文归作者；附 `references/作者亲笔模式.md`。
+- 新增五份方法论参考文档：`novel-analyze/references/黄金三章方法论.md`、`novel-outline/references/爽点节奏与卷纲方法论.md`、`novel-logic/references/伏笔纪律与审校清单.md`、`novel-writing/references/悬念与群像技法.md`、`novel-writing/references/作者亲笔模式.md`。
+- 明确不引入：三栏写作台 / 面板 / SQLite（与本地 Markdown + Git 定位冲突）、独立 API key 分流、书库语义向量、流式直播。
+
+---
+
 ## 2026-12-17 — 发布到 npm
 
 - `ai-fiction-writer@1.3.1` 已发布到 npm Registry，`dist-tags.latest` 指向 1.3.1；可通过 `dsh plugin add ai-fiction-writer` 或 DSH 插件市场安装。
