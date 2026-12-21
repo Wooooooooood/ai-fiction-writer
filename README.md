@@ -73,7 +73,7 @@
 dsh plugin --profile <你的 profile> add ai-fiction-writer
 ```
 
-插件本身注册 Skill、提供一段常驻的创作导航提示和一个「角色合演（实验）」设置卡（默认关闭），并附送一组可选 Python 脚本（`init_workspace.py`、`build_context.py`、`novel_status.py`、`generate_logic_matrix.py`、`generate_map.py`），不新增工具、不发起网络请求、不额外申请权限；创作数据仍全部保存在你工作区的 `.novel/` 目录里。技能正文里用到的 `.novel/scripts/*.py` 若工作区还没有，按技能加载时给出的提示，把插件自带的脚本复制过去即可。
+插件本身注册 Skill、提供一段常驻的创作导航提示和一个「角色合演（实验）」设置卡（默认关闭），并附送一组可选 Python 脚本（`init_workspace.py`、`build_context.py`、`novel_status.py`、`generate_logic_matrix.py`、`generate_map.py`、`scan_ai_flavor.py`、`snapshot_at.py`、`rename_character.py`、`import_txt.py`、`export_epub.py`），不新增工具、不发起网络请求、不额外申请权限；创作数据仍全部保存在你工作区的 `.novel/` 目录里。技能正文里用到的 `.novel/scripts/*.py` 若工作区还没有，按技能加载时给出的提示，把插件自带的脚本复制过去即可。
 
 ### 系统要求
 
@@ -146,7 +146,7 @@ cd ai-fiction-writer
 - `纯净版skill/novel-writing/SKILL.md` —— 写作核心流程
 - `纯净版skill/novel-logic/SKILL.md` —— 逻辑预防
 - `纯净版skill/novel-worldbuilding/SKILL.md` —— 世界构建
-- `纯净版skill/scripts/` —— 辅助脚本（`init_workspace.py`、`build_context.py`、`novel_status.py`、`generate_logic_matrix.py`、`generate_map.py`）
+- `纯净版skill/scripts/` —— 辅助脚本（`init_workspace.py`、`build_context.py`、`novel_status.py`、`generate_logic_matrix.py`、`generate_map.py`、`scan_ai_flavor.py`、`snapshot_at.py`、`rename_character.py`、`import_txt.py`、`export_epub.py`）
 
 ---
 
@@ -167,8 +167,10 @@ cd ai-fiction-writer
 - **伏笔状态机**：planned → planted → progressing → resolved / abandoned，埋设时就要填预期回收章，超期会预警；活跃伏笔超过 15 条提醒清理。
 - **读者欠账台账**：每章向读者许下的承诺都记一笔；上章欠账没还，不许开新钩子。
 - **微逻辑卡加两栏**：动笔前先划「禁区」（本章不能写什么）和「收在哪里」（最后一幕落在哪），避免写着写着跑偏。
+- **句子级去 AI 味**（默认关闭）：规则包逐句定位命中句，只改作者确认的那几句，不整章重写。
+- **章节时点回看**：每章收尾存一份快照（`snapshot_at.py --write`），以后可拨回第 N 章看当时的人物状态、知情边界、伏笔与欠账。
 
-机制细节见各 Skill 的 `references/` 目录。
+配套脚本：`scan_ai_flavor.py`（句子级扫描）、`snapshot_at.py`（章节快照）、`rename_character.py`（改名保护）、`import_txt.py`（TXT 导入）、`export_epub.py`（EPUB 导出），全部只依赖 Python 标准库。机制细节见各 Skill 的 `references/` 目录。
 
 ---
 

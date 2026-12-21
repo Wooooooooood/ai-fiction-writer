@@ -52,6 +52,11 @@ HELPER_FILES = [
     "novel_status.py",
     "generate_logic_matrix.py",
     "generate_map.py",
+    "scan_ai_flavor.py",
+    "snapshot_at.py",
+    "rename_character.py",
+    "import_txt.py",
+    "export_epub.py",
     "README.md",
 ]
 

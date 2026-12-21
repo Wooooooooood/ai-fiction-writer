@@ -25,9 +25,10 @@ chapters/
 │   ├── progress.json       # 进度数据
 │   └── calendar.json       # 写作日历
 └── tracking/
-    ├── hooks.json          # 钩子/伏笔追踪
+    ├── hooks.json          # 钩子/伏笔追踪（含 debts 读者欠账台账）
     ├── arcs.json           # 故事弧线追踪
-    └── 修改记录.md
+    ├── 修改记录.md
+    └── snapshots/          # 章节时点快照（chNN.md，snapshot_at.py --write 生成）
 ```
 
 ## 文件命名规范
@@ -238,7 +239,27 @@ chapters/
 
 > 这条规则与 novel-logic 的「场景进入状态」配合：进入状态写「读者此刻在等什么」，退出状态写「本章还了什么账、新欠了什么账」。
 
-### 6. 修改模式与字数同步
+### 6. 章节时点快照（回看任意一章）
+
+每写完一章（或改完关键设定）后，存一份「第 N 章时点快照」，以后可以拨回那一章，看当时的人物状态、知情边界、伏笔和欠账：
+
+```bash
+# 章末存档：把角色状态 / 知情边界 / 时间线 / 伏笔 / 上下文 + 伏笔欠账 + 章节列表
+# 存到 .novel/tracking/snapshots/chNN.md
+python3 .novel/scripts/snapshot_at.py --chapter 12 --write
+
+# 回看第 12 章时点
+python3 .novel/scripts/snapshot_at.py --chapter 12
+
+# 列出已存档快照
+python3 .novel/scripts/snapshot_at.py --list
+```
+
+- 没有存档时，脚本会用 progress.json / hooks.json（伏笔与欠账）/ 切片清单重建结构化视图；**角色状态与知情边界只有存档才能还原**
+- 存档是历史快照，不会随之后的修改自动变化；确实要覆盖已有存档时加 `--force`
+- 写新章前想确认「第 12 章的时候谁知道什么」，用 `--chapter 12` 回看，不要凭记忆
+
+### 7. 修改模式与字数同步
 
 **修改模式下**：
 - 字数变化 > 500 字：必须同步 `word_count` 和 `progress.json`
@@ -249,7 +270,7 @@ chapters/
 - 任何修改都应在 `.novel/tracking/修改记录.md` 中记录
 - 记录内容：修改时间、范围、原因、影响评估、是否同步元数据
 
-### 7. 写作日历
+### 8. 写作日历
 
 `.novel/progress/calendar.json`：
 ```json
@@ -283,7 +304,7 @@ chapters/
 - 单章质量<70分触发修改流程
 - 记录心情和notes，回顾写作状态
 
-### 7. 生成写作报告
+### 9. 生成写作报告
 
 报告内容：
 - 当前总字数 / 目标字数 / 完成百分比

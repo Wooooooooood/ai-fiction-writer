@@ -140,6 +140,107 @@ python3 .novel/scripts/novel_status.py --json
 
 ---
 
+## 5. scan_ai_flavor.py
+
+**功能**：句子级去 AI 味定位（只读，不修改正文）。逐句编号，列出命中的句子、行号、规则与建议。四组规则包（`zh-slop-core` / `zh-fiction` / `zh-narrative` / `zh-punctuation`）默认全部关闭，需要显式启用。
+
+### 用法
+
+```bash
+# 启用某几组规则包
+python3 .novel/scripts/scan_ai_flavor.py chapters/vol1-开篇/ch05-示例.md --packs zh-slop-core,zh-fiction
+
+# 全部启用，输出 JSON
+python3 .novel/scripts/scan_ai_flavor.py chapters/vol1-开篇/ch05-示例.md --packs all --json
+
+# 列出规则包
+python3 .novel/scripts/scan_ai_flavor.py --list
+```
+
+不传 `--packs` 时默认不启用任何规则包；也可以在 `.novel/skills/ai-flavor-rules.json` 里写 `{"enabled_packs": ["zh-slop-core"]}`。
+
+> 命中不代表必须改。定位后只改作者确认的句子，不整章重写。
+
+---
+
+## 6. snapshot_at.py
+
+**功能**：章节时点回看 / 存档。`--chapter N` 查看「截至第 N 章结束」时的状态；`--write` 把当时的状态存成 `.novel/tracking/snapshots/chNN.md`，以后可回看那一章的人物状态、知情边界、时间线、伏笔与欠账。
+
+### 用法
+
+```bash
+# 章末存档
+python3 .novel/scripts/snapshot_at.py --chapter 12 --write
+
+# 回看第 12 章时点（有存档读存档，没有就按结构化记录重建）
+python3 .novel/scripts/snapshot_at.py --chapter 12
+
+# 列出已存档快照
+python3 .novel/scripts/snapshot_at.py --list
+
+# 覆盖已有存档
+python3 .novel/scripts/snapshot_at.py --chapter 12 --write --force
+```
+
+没有存档时只重建结构化视图（章节列表、当时活跃伏笔、未还欠账、切片清单）；**角色状态与知情边界原文只有 `--write` 存档才能还原**。
+
+---
+
+## 7. rename_character.py
+
+**功能**：安全地重命名角色。默认只预览；`--apply` 才改文件，改前自动备份到 `.novel/tracking/backups/rename-{旧名}-{时间戳}/`。
+
+### 用法
+
+```bash
+# 预览（不改任何文件）
+python3 .novel/scripts/rename_character.py --old 林小满 --new 林小晚
+
+# 备份并执行替换
+python3 .novel/scripts/rename_character.py --old 林小满 --new 林小晚 --apply
+
+# 同时替换 JSON（hooks.json / progress.json / arcs.json 等）
+python3 .novel/scripts/rename_character.py --old 林小满 --new 林小晚 --include-json --apply
+```
+
+保护规则：单字名默认拒绝执行（需 `--force-short` 并人工逐条确认）；JSON 默认只报告不替换；含旧名的文件名只提示、不自动改。
+
+---
+
+## 8. import_txt.py
+
+**功能**：把已有的 TXT 小说按章节标题拆进 `chapters/vol{N}-{卷名}/`，生成带 `title / status / word_count` 的章节文件。识别「第N章 / 第N回 / 第N节」（中文或阿拉伯数字）与「Chapter N」。不覆盖已有文件；不修改 progress.json。
+
+### 用法
+
+```bash
+# 预览拆分结果
+python3 .novel/scripts/import_txt.py 旧稿.txt --root . --dry-run
+
+# 导入
+python3 .novel/scripts/import_txt.py 旧稿.txt --root .
+python3 .novel/scripts/import_txt.py 旧稿.txt --root . --vol-name 旧稿
+```
+
+导入后跑 `novel_status.py` 查看与 progress.json 的差异，再按 novel-progress 同步进度与切片。
+
+---
+
+## 9. export_epub.py
+
+**功能**：把 `chapters/` 导出为 EPUB 3 文件（仅用标准库），同时附带 toc.ncx 兼容旧阅读器。输出目录名为 `dist/`（不参与 Git 管理或按项目习惯自行处理）。
+
+### 用法
+
+```bash
+python3 .novel/scripts/export_epub.py --root . --title "书名" --author "作者"
+# 指定输出路径
+python3 .novel/scripts/export_epub.py --root . --out dist/我的书.epub --title "书名" --author "作者"
+```
+
+---
+
 ## 依赖
 
 所有脚本均只依赖 Python 标准库，无需安装第三方包。

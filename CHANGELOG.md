@@ -1,5 +1,16 @@
 # 更新日志
 
+## 2026-12-21 — 句子级去 AI 味、章节回看与工具脚本（P1/P2）
+
+- `novel-humanizer`：新增「句子级去 AI 味（定位 → 定点改写）」流程——逐句编号、只改命中的句子、不整章重写；规则包默认全部关闭，由作者按需启用。新增 `references/AI味规则包.md` 与脚本 `scan_ai_flavor.py`（4 组 63 条规则：zh-slop-core 25 / zh-fiction 17 / zh-narrative 14 / zh-punctuation 7）。
+- 新增 `snapshot_at.py`：章节时点回看与存档（`--chapter N` 回看，`--write` 把角色状态 / 知情边界 / 时间线 / 伏笔 / 欠账存到 `.novel/tracking/snapshots/chNN.md`）；`novel-progress` 与 `novel-writing` 定稿清单已接入。
+- `novel-character`：新增「角色改名」保护流程（先统计再问、自动备份、单字名不自动替换、文件名人工确认）；新增 `rename_character.py`。
+- `novel-review`：补上起点向 / 番茄向具体硬指标与「发书前敏感自查」；新增 `references/平台审稿与敏感自查.md`。
+- 新增 `import_txt.py`（TXT 按章拆分导入，重复导入跳过已有章节，不改 progress.json）与 `export_epub.py`（导出 EPUB 3，含 toc.ncx）。
+- `init_workspace.py` 自动复制 5 个新脚本到 `.novel/scripts/`；`scripts/README.md` 同步文档。
+
+---
+
 ## 2026-12-20 — 网文实战方法论（P0，纯文档）
 
 参考市场上多款小说写作插件的做法，把「网文实战打法」补进 Skill（不改代码、不动数据格式）：
